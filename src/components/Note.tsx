@@ -8,20 +8,21 @@ interface INoteProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     onDivMouseDown: MouseEventHandler<HTMLDivElement>;
 }
 
-export const WIDTH = 200;
-export const HEIGHT = 200;
+export const WIDTH = 300;
+export const HEIGHT = 300;
 
 const Note: FC<INoteProps> = (props) => {
     const { noteId, bgColor, className, style, onRemove, onChange, onDivMouseDown, ...rest } = props;
 
     return (
         <div
-            className={classNames(`absolute border p-2 cursor-grab`, className)}
+            className={classNames(`absolute border pt-5 px-2 pb-1 cursor-grab`, className)}
             style={{ width: WIDTH, height: HEIGHT, backgroundColor: bgColor, ...style }}
             onMouseDown={onDivMouseDown}
         >
             <textarea
-                placeholder="Enter text"
+                className="w-full h-full resize-none"
+                placeholder="Enter text..."
                 onChange={onChange}
                 onMouseDown={(e) => {
                     e.stopPropagation();
@@ -29,14 +30,14 @@ const Note: FC<INoteProps> = (props) => {
                 {...rest}
             />
             <button
-                className="absolute top-0.5 right-1"
+                className="absolute top-0.5 right-0.5"
                 aria-label="remove note"
                 onClick={(e) => {
                     e.stopPropagation();
                     onRemove(noteId);
                 }}
             >
-                <img src={"/icons/close.svg"} alt="" width={12} height={12} />
+                <img src={"/icons/close.svg"} alt="" width={20} height={20} />
             </button>
         </div>
     );

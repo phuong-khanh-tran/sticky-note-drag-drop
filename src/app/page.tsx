@@ -2,7 +2,7 @@ import NotesView from "@/view/NotesView";
 
 export default function Home() {
     return (
-        <div className="w-screen h-screen px-6 py-6 overflow-y-auto">
+        <div className="w-screen h-screen flex items-center justify-center overflow-y-auto">
             <NotesView />
         </div>
     );
